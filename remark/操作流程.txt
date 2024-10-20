@@ -1,0 +1,98 @@
+一、操作步骤：
+1、先安装 nvm npm yarn cnpm bower（通过nvm来下载多个版本的node，然后再用npm下载yarn和cnpm和bower）
+
+2、npm install -g @vue/cli
+
+3、vue create my-project
+
+4、创建步骤：
+Please pick a preset - 选择 Manually select features
+Check the features needed for your project - 多选择上 TypeScript，特别注意点空格是选择，点回车是下一步
+Choose a version of Vue.js that you want to start the project with - 选择 3.x (Preview)
+Use class-style component syntax - 输入 n，回车
+Use Babel alongside TypeScript - 输入n，回车
+Pick a linter / formatter config - 直接回车
+Pick additional lint features - 直接回车
+Where do you prefer placing config for Babel, ESLint, etc.? - 直接回车
+Save this as a preset for future projects? - 输入n，回车
+
+5、先把node_modulesa删除，再安装 npm install axios --save ，最后 npm install
+
+6、npm install --save mitt
+
+7、npm install bootstrap@next --save
+
+8、npm install vue-router@next --save
+
+9、npm install vuex@next --save
+
+10、npm install markdown-it --save （下载源文件）
+    bower install markdown-it --save （下载对应的TypeScript文件）
+    npm install @types/markdown-it --save-dev （如果有报错，尝试用这行代码）
+    （运行项目时，有时候会报 markdomn-it 的错误，多运行尝试下，实在不行就删除整个 markdown-it ）
+    （包括 node_modules 和 bower_components 和 package.json 和 package-lock.json）
+
+11、运行项目 npm run serve 或者 yarn serve
+
+12、打包项目 npm run build 或者 yarn build（生成dist文件夹）
+
+
+
+二、项目构建与部署
+1、部署环境：
+本地环境用Gitee或者GitHub（属于教学项目，因为教程里的后端api支持跨域，所以在这两个平台能够使用）（Vercel也是个人版部署环境的工具，配置少，简单）（Vercel可以替代Gitee pages或者GitHub pages的方案）      
+线上或者生产环境用NGINX（属于企业项目，单单前端是实现不了的，还需要买真正的服务器配置后端api，例如阿里云服务器）（Apache也是企业版部署环境的工具，用于后端较多）（云服务器相当于平常用的电脑主机，然后可以在这个云服务器上安装nginx或者apache，部署环境）
+
+2、Gitee：
+进入Gitee官网，右上角的“新建仓库”（仓库名称要和用户名称相同）
+创建好之后，复制克隆地址
+在一个专门放git的文件夹里面（F:\LJF\Vue\zheye\0_git） cmd
+git clone 克隆的地址（例如：git clone https://gitee.com/linjingfengljf/zhihu.git）
+如果需要密码的话，linjingfeng-ljf  qq密码
+复制打包好的文件夹dist（复制的是文件夹里面的所有文件）
+粘贴到克隆好的文件夹里面，在这个文件夹里面 cmd
+git add .
+git commit -m"update my project"
+git push
+回去Gitee官网，进入我的账号，就有最新代码了，上传成功
+右上角“服务”“Gitee Pages”更新之后，就有网页链接了，点击进入项目界面
+
+3、NGINX：
+去官网下载安装包，解压
+进入有nginx.exe的文件夹（F:\Software\nginx-1.20.1\nginx-1.20.1） cmd
+start nginx（启动后一闪而过是正常的）
+tasklist /fi "imagename eq nginx.exe"（查看是否启动成功）
+如果启动不成功的话，进入logs文件夹的error.log查看错误日志（一般是端口号被占用或者有中文路径名）
+端口号被占用有两种解决方法：
+①推荐：进入conf文件夹，打开nginx.conf，修改代码（server > listen 将默认的80改成其它端口，例如8081 ）
+②win+R cmd 进入黑界面，netstat -aon|findstr "80" ，找到80的端口，例如 TCP 127.0.0.1:80 0.0.0.0:0 LISTENING 2448 ，打开任务管理器，找到服务列，找到PID为2448的，关闭这个服务
+以上修改完，再 start nginx 和 tasklist /fi "imagename eq nginx.exe" 启动成功
+nginx -v 查看版本
+nginx 运行服务（在浏览器打开 localhost:8081 就会有默认页面了）到此整个nginx服务成功运行起来
+运行成功后的黑界面，无法操作指令，那么就在根文件夹 cmd ，再弄一个黑界面
+结束服务 nginx -s stop(快速停止nginx) 或者 nginx -s quit(完整有序的停止nginx) 或者 taskkill /f /t /im nginx.exe(强制结束)
+复制打包好的文件夹dist（复制的是整个dist文件夹）
+粘贴到html文件夹里面
+进入conf文件夹，打开nginx.conf，修改代码（server > location 要改3行代码，如下）
+            root   html/dist;
+            index  index.html index.htm;
+            try_files $uri $uri/ /index.html; # 找当前的url，否则找当前url的/，否则就找index.html
+nginx -s reload 重新加载配置，也就是重启
+刷新浏览器的8081端口，就有打包好的dist文件页面了
+
+
+
+三、备注：
+1、项目接口校验码，一个月换一次，记得在 main.ts 文件中替换
+
+111@test.com
+111111
+
+ljf@qq.com
+111111
+
+ljfljf@qq.com
+111111
+
+ljfljfljf@qq.com
+111111
